@@ -1,0 +1,60 @@
+{% comment %}
+  "Next seminar" and "Next co-work" boxes for the Community page.
+  Nothing to edit here: talks come from _talks/, co-work dates from the
+  "sessions" list of _pages/coworking.md. The browser picks the next one.
+{% endcomment %}
+{% assign month_names = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
+
+<div class="next-box" id="next-box-seminar" hidden>
+  <div class="next-box-title"><i class="fa fa-calendar" aria-hidden="true"></i> Next seminar</div>
+  {% assign talks = site.talks | sort: "path" %}
+  {% for post in talks %}
+    {% assign when_parts = post.when | split: " - " %}
+    {% assign d = when_parts[0] | strip | split: "/" %}
+    {% assign m = d[1] | plus: 0 | minus: 1 %}
+    {% assign time = when_parts[1] | strip %}
+    {% assign title = post.title | strip %}
+    <div class="next-item" data-date="{{ d[2] }}-{{ d[1] }}-{{ d[0] }}" hidden>
+      <div class="next-date">{{ d[0] | plus: 0 }} {{ month_names[m] }} {{ d[2] }}{% if time contains ":" %} · {{ time }}{% endif %}</div>
+      <div class="next-speaker">{{ post.speaker | strip }}</div>
+      {% if post.affiliation and post.affiliation != "" %}<div class="next-small">{{ post.affiliation | strip }}</div>{% endif %}
+      {% if title != "" and title != "TBD" %}<div class="next-title">{{ title }}</div>{% endif %}
+      {% if post.where and post.where != "" %}<div class="next-small"><i class="fa fa-map-marker" aria-hidden="true"></i> {{ post.where | strip }}</div>{% endif %}
+    </div>
+  {% endfor %}
+  <a class="next-more" href="{{ site.baseurl }}/seminars/">All seminars →</a>
+</div>
+
+{% assign cowork_page = site.pages | where: "permalink", "/coworking/" | first %}
+<div class="next-box" id="next-box-cowork" hidden>
+  <div class="next-box-title"><i class="fa fa-laptop" aria-hidden="true"></i> Next co-work</div>
+  {% for session in cowork_page.sessions %}
+    {% assign d = session | strip | split: "/" %}
+    {% assign m = d[1] | plus: 0 | minus: 1 %}
+    <div class="next-item" data-date="{{ d[2] }}-{{ d[1] }}-{{ d[0] }}" hidden>
+      <div class="next-date">{{ d[0] | plus: 0 }} {{ month_names[m] }} {{ d[2] }} · 8h–12h</div>
+      <div class="next-small"><i class="fa fa-map-marker" aria-hidden="true"></i> Seminar Room 1, IMAG</div>
+    </div>
+  {% endfor %}
+  <a class="next-more" href="{{ site.baseurl }}/coworking/">About the co-work →</a>
+</div>
+
+<script>
+(function () {
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  ['next-box-seminar', 'next-box-cowork'].forEach(function (id) {
+    var box = document.getElementById(id);
+    var items = Array.prototype.slice.call(box.querySelectorAll('.next-item'));
+    var next = null;
+    items.forEach(function (item) {
+      var d = new Date(item.dataset.date + 'T00:00:00');
+      if (!isNaN(d) && d >= today && (!next || d < next.date)) { next = { date: d, item: item }; }
+    });
+    if (next) {
+      next.item.hidden = false;
+      box.hidden = false;
+    }
+  });
+})();
+</script>

@@ -1620,6 +1620,60 @@ Modules - reusable parts of our design
   }
 }
 
+//
+// Community page: "Next seminar" / "Next co-work" boxes under the illustration
+//
+
+.next-box {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid $lightGray;
+  border-left: 4px solid $blue;
+  border-radius: 6px;
+  background: $white;
+  font-size: 13px;
+  line-height: 1.4;
+  color: $darkGray;
+}
+
+.next-box-title {
+  margin-bottom: 6px;
+  font-family: $helveticaNeue;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: $blue;
+}
+
+.next-date {
+  font-family: $helveticaNeue;
+  font-size: 16px;
+  font-weight: bold;
+  color: $darkGray;
+}
+
+.next-speaker {
+  margin-top: 4px;
+  font-weight: bold;
+}
+
+.next-title {
+  margin: 3px 0;
+  font-style: italic;
+}
+
+.next-small {
+  color: $gray;
+}
+
+.next-more {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
 // Settled on moving the import of syntax highlighting to the bottom of the CSS
 // ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
 //@import "highlights";

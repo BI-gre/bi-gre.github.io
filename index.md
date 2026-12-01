@@ -11,6 +11,8 @@ subtitle: The computational biology community in Grenoble
 <aside class="community-side">
   <img class="community-illustration" src="{{ site.baseurl }}/images/illustration.png" alt="The computational biology community in Grenoble">
 
+  {% include next-events.html %}
+
   <div class="funding">
     <a href="https://persyval.univ-grenoble-alpes.fr/recherche/equipes-actions"><img src="{{ site.baseurl }}/images/logo-persyval_0.svg" alt="Persyval-Lab"></a>
     <p>The BIGRE! community is funded by a <a href="https://persyval.univ-grenoble-alpes.fr/recherche/equipes-actions">Persyval-Lab action team</a>.</p>
