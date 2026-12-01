@@ -53,6 +53,7 @@ Poster presenters:
 - **Juliette Louistisserand**, Interaction between tumour heterogeneity and somatic mutational profile
 - **Faustine Boulet**, Prognostic power of the peritumoral liver tissue in hepatocellular carcinoma driven by an inflammatory–metabolic axis
 - **Arthur Reveillard**, Identification of novel isoprenoid quinones in environmental lipidomes using molecular networking
+- **Alicia Lionneton**, Estimation of the false identification transfer rate in multi-sample proteomic analyses
 
 *There is still space for more posters: email us if you would like to present your work as a poster*
 
